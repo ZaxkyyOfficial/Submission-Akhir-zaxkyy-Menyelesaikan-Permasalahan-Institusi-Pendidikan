@@ -148,7 +148,7 @@ Dashboard dilengkapi **4 filter dinamis** di bagian atas (**`Course`**, **`Gende
 Prototype aplikasi *Early Warning System* dibangun menggunakan **Streamlit** pada `app.py` dan memuat pipeline model terbaik dari `model/model.joblib` beserta metadata evaluasi di `model/model_metadata.json`.
 
 ### Link Deployment Streamlit Community Cloud
-- **Aplikasi Live:** [LINK_STREAMLIT_CLOUD_DI_SINI]
+- **Aplikasi Live:** https://submission-akhir-zaxkyy-menyelesaikan-permasalahan-institusi-p.streamlit.app/
 
 ### Menjalankan Secara Lokal
 Pastikan seluruh dependensi di `requirements.txt` telah terinstal, lalu jalankan perintah berikut di direktori `submission/`:
