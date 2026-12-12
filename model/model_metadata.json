@@ -1,15 +1,16 @@
 {
+  "problem_type": "binary_classification",
   "model_name": "Soft Voting Ensemble",
   "classes": [
-    "Dropout",
-    "Enrolled",
-    "Graduate"
+    "Graduate",
+    "Dropout"
   ],
   "target_map": {
-    "Dropout": 0,
-    "Enrolled": 1,
-    "Graduate": 2
+    "Graduate": 0,
+    "Dropout": 1
   },
+  "positive_class": "Dropout",
+  "positive_index": 1,
   "raw_feature_columns": [
     "Marital_status",
     "Application_mode",
@@ -123,7 +124,7 @@
     "Fathers_qualification": 37,
     "Mothers_occupation": 9,
     "Fathers_occupation": 9,
-    "Admission_grade": 126.1,
+    "Admission_grade": 126.5,
     "Displaced": 1,
     "Educational_special_needs": 0,
     "Debtor": 0,
@@ -136,13 +137,13 @@
     "Curricular_units_1st_sem_enrolled": 6,
     "Curricular_units_1st_sem_evaluations": 8,
     "Curricular_units_1st_sem_approved": 6,
-    "Curricular_units_1st_sem_grade": 12.2857,
+    "Curricular_units_1st_sem_grade": 12.3414,
     "Curricular_units_1st_sem_without_evaluations": 0,
     "Curricular_units_2nd_sem_credited": 0,
     "Curricular_units_2nd_sem_enrolled": 6,
     "Curricular_units_2nd_sem_evaluations": 8,
     "Curricular_units_2nd_sem_approved": 6,
-    "Curricular_units_2nd_sem_grade": 12.2,
+    "Curricular_units_2nd_sem_grade": 12.3333,
     "Curricular_units_2nd_sem_without_evaluations": 0,
     "Unemployment_rate": 11.1,
     "Inflation_rate": 1.4,
@@ -154,256 +155,253 @@
   },
   "metrics": {
     "Model": "Soft Voting Ensemble",
-    "CV_Accuracy": 0.7827,
-    "CV_Macro_F1": 0.7277,
-    "CV_Macro_ROC_AUC": 0.8976,
-    "Test_Accuracy": 0.7672,
-    "Test_Macro_F1": 0.7121,
-    "Test_Weighted_F1": 0.7674,
-    "Test_Dropout_Recall": 0.7148,
-    "Test_Dropout_F1": 0.7632,
-    "Test_Macro_ROC_AUC": 0.8947,
-    "Test_Dropout_ROC_AUC": 0.9174
+    "CV_Accuracy": 0.9074,
+    "CV_Precision": 0.9111,
+    "CV_Recall": 0.8461,
+    "CV_F1": 0.8773,
+    "CV_ROC_AUC": 0.9541,
+    "Test_Accuracy": 0.9325,
+    "Test_Precision": 0.9094,
+    "Test_Recall": 0.919,
+    "Test_F1": 0.9142,
+    "Test_ROC_AUC": 0.9745
   },
   "model_comparison": [
     {
       "Model": "Logistic Regression (Balanced)",
-      "CV_Accuracy": 0.7525,
-      "CV_Macro_F1": 0.7125,
-      "CV_Macro_ROC_AUC": 0.8861,
-      "Test_Accuracy": 0.7299,
-      "Test_Macro_F1": 0.6907,
-      "Test_Weighted_F1": 0.743,
-      "Test_Dropout_Recall": 0.6901,
-      "Test_Dropout_F1": 0.7438,
-      "Test_Macro_ROC_AUC": 0.8816,
-      "Test_Dropout_ROC_AUC": 0.9125
+      "CV_Accuracy": 0.9019,
+      "CV_Precision": 0.8832,
+      "CV_Recall": 0.8637,
+      "CV_F1": 0.8732,
+      "CV_ROC_AUC": 0.9475,
+      "Test_Accuracy": 0.9215,
+      "Test_Precision": 0.8697,
+      "Test_Recall": 0.9401,
+      "Test_F1": 0.9036,
+      "Test_ROC_AUC": 0.9754
     },
     {
       "Model": "Random Forest (Balanced)",
-      "CV_Accuracy": 0.7663,
-      "CV_Macro_F1": 0.7106,
-      "CV_Macro_ROC_AUC": 0.8873,
-      "Test_Accuracy": 0.7616,
-      "Test_Macro_F1": 0.7114,
-      "Test_Weighted_F1": 0.7631,
-      "Test_Dropout_Recall": 0.7289,
-      "Test_Dropout_F1": 0.7709,
-      "Test_Macro_ROC_AUC": 0.8896,
-      "Test_Dropout_ROC_AUC": 0.9129
+      "CV_Accuracy": 0.9019,
+      "CV_Precision": 0.8967,
+      "CV_Recall": 0.847,
+      "CV_F1": 0.8711,
+      "CV_ROC_AUC": 0.9494,
+      "Test_Accuracy": 0.9229,
+      "Test_Precision": 0.8878,
+      "Test_Recall": 0.919,
+      "Test_F1": 0.9031,
+      "Test_ROC_AUC": 0.9714
     },
     {
       "Model": "Extra Trees (Balanced)",
-      "CV_Accuracy": 0.7635,
-      "CV_Macro_F1": 0.7207,
-      "CV_Macro_ROC_AUC": 0.8927,
-      "Test_Accuracy": 0.765,
-      "Test_Macro_F1": 0.7245,
-      "Test_Weighted_F1": 0.7724,
-      "Test_Dropout_Recall": 0.7077,
-      "Test_Dropout_F1": 0.7672,
-      "Test_Macro_ROC_AUC": 0.8874,
-      "Test_Dropout_ROC_AUC": 0.9108
+      "CV_Accuracy": 0.9025,
+      "CV_Precision": 0.9001,
+      "CV_Recall": 0.8452,
+      "CV_F1": 0.8717,
+      "CV_ROC_AUC": 0.9531,
+      "Test_Accuracy": 0.927,
+      "Test_Precision": 0.8969,
+      "Test_Recall": 0.919,
+      "Test_F1": 0.9078,
+      "Test_ROC_AUC": 0.9743
     },
     {
       "Model": "XGBoost (Standard)",
-      "CV_Accuracy": 0.7838,
-      "CV_Macro_F1": 0.7129,
-      "CV_Macro_ROC_AUC": 0.8969,
-      "Test_Accuracy": 0.7774,
-      "Test_Macro_F1": 0.7108,
-      "Test_Weighted_F1": 0.7703,
-      "Test_Dropout_Recall": 0.7465,
-      "Test_Dropout_F1": 0.7737,
-      "Test_Macro_ROC_AUC": 0.893,
-      "Test_Dropout_ROC_AUC": 0.917
+      "CV_Accuracy": 0.9053,
+      "CV_Precision": 0.9161,
+      "CV_Recall": 0.8347,
+      "CV_F1": 0.8734,
+      "CV_ROC_AUC": 0.9526,
+      "Test_Accuracy": 0.9325,
+      "Test_Precision": 0.9123,
+      "Test_Recall": 0.9155,
+      "Test_F1": 0.9139,
+      "Test_ROC_AUC": 0.9719
     },
     {
       "Model": "XGBoost (Balanced Weight)",
-      "CV_Accuracy": 0.77,
-      "CV_Macro_F1": 0.7331,
-      "CV_Macro_ROC_AUC": 0.8975,
-      "Test_Accuracy": 0.7458,
-      "Test_Macro_F1": 0.7129,
-      "Test_Weighted_F1": 0.7575,
-      "Test_Dropout_Recall": 0.6937,
-      "Test_Dropout_F1": 0.7621,
-      "Test_Macro_ROC_AUC": 0.8887,
-      "Test_Dropout_ROC_AUC": 0.9129
+      "CV_Accuracy": 0.9039,
+      "CV_Precision": 0.8952,
+      "CV_Recall": 0.8549,
+      "CV_F1": 0.8745,
+      "CV_ROC_AUC": 0.9506,
+      "Test_Accuracy": 0.9242,
+      "Test_Precision": 0.8829,
+      "Test_Recall": 0.9296,
+      "Test_F1": 0.9057,
+      "Test_ROC_AUC": 0.973
     },
     {
       "Model": "Soft Voting Ensemble",
-      "CV_Accuracy": 0.7827,
-      "CV_Macro_F1": 0.7277,
-      "CV_Macro_ROC_AUC": 0.8976,
-      "Test_Accuracy": 0.7672,
-      "Test_Macro_F1": 0.7121,
-      "Test_Weighted_F1": 0.7674,
-      "Test_Dropout_Recall": 0.7148,
-      "Test_Dropout_F1": 0.7632,
-      "Test_Macro_ROC_AUC": 0.8947,
-      "Test_Dropout_ROC_AUC": 0.9174
+      "CV_Accuracy": 0.9074,
+      "CV_Precision": 0.9111,
+      "CV_Recall": 0.8461,
+      "CV_F1": 0.8773,
+      "CV_ROC_AUC": 0.9541,
+      "Test_Accuracy": 0.9325,
+      "Test_Precision": 0.9094,
+      "Test_Recall": 0.919,
+      "Test_F1": 0.9142,
+      "Test_ROC_AUC": 0.9745
     }
   ],
   "confusion_matrix": [
     [
-      203,
-      48,
-      33
+      416,
+      26
     ],
     [
-      33,
-      84,
-      42
-    ],
-    [
-      12,
-      38,
-      392
+      23,
+      261
     ]
   ],
   "classification_report": {
-    "Dropout": {
-      "precision": 0.8185483870967742,
-      "recall": 0.7147887323943662,
-      "f1-score": 0.7631578947368421,
-      "support": 284.0
-    },
-    "Enrolled": {
-      "precision": 0.49411764705882355,
-      "recall": 0.5283018867924528,
-      "f1-score": 0.5106382978723404,
-      "support": 159.0
-    },
     "Graduate": {
-      "precision": 0.8394004282655246,
-      "recall": 0.8868778280542986,
-      "f1-score": 0.8624862486248625,
+      "precision": 0.9476082004555809,
+      "recall": 0.9411764705882353,
+      "f1-score": 0.9443813847900113,
       "support": 442.0
     },
-    "accuracy": 0.7672316384180791,
+    "Dropout": {
+      "precision": 0.9094076655052264,
+      "recall": 0.9190140845070423,
+      "f1-score": 0.9141856392294221,
+      "support": 284.0
+    },
+    "accuracy": 0.9325068870523416,
     "macro avg": {
-      "precision": 0.7173554874737075,
-      "recall": 0.709989482413706,
-      "f1-score": 0.712094147078015,
-      "support": 885.0
+      "precision": 0.9285079329804037,
+      "recall": 0.9300952775476388,
+      "f1-score": 0.9292835120097167,
+      "support": 726.0
     },
     "weighted avg": {
-      "precision": 0.7706750701821453,
-      "recall": 0.7672316384180791,
-      "f1-score": 0.7673980263945249,
-      "support": 885.0
+      "precision": 0.9326647405025497,
+      "recall": 0.9325068870523416,
+      "f1-score": 0.9325692749563923,
+      "support": 726.0
     }
   },
   "feature_importance": [
     {
       "feature": "Overall_approval_rate",
-      "importance_mean": 0.023382,
-      "importance_std": 0.003383
+      "importance_mean": 0.012934,
+      "importance_std": 0.003144
     },
     {
       "feature": "Tuition_fees_up_to_date",
-      "importance_mean": 0.014543,
-      "importance_std": 0.002363
+      "importance_mean": 0.005497,
+      "importance_std": 0.001519
     },
     {
       "feature": "Approval_rate_2nd_sem",
-      "importance_mean": 0.012052,
-      "importance_std": 0.00273
+      "importance_mean": 0.003273,
+      "importance_std": 0.002717
     },
     {
       "feature": "Course",
-      "importance_mean": 0.010028,
-      "importance_std": 0.00154
-    },
-    {
-      "feature": "Total_approved",
-      "importance_mean": 0.007241,
-      "importance_std": 0.001592
-    },
-    {
-      "feature": "Approval_rate_1st_sem",
-      "importance_mean": 0.005887,
-      "importance_std": 0.001773
-    },
-    {
-      "feature": "Curricular_units_2nd_sem_approved",
-      "importance_mean": 0.005399,
-      "importance_std": 0.00133
-    },
-    {
-      "feature": "Curricular_units_1st_sem_approved",
-      "importance_mean": 0.005038,
-      "importance_std": 0.001475
+      "importance_mean": 0.002922,
+      "importance_std": 0.001326
     },
     {
       "feature": "Financial_risk_flag",
-      "importance_mean": 0.003701,
-      "importance_std": 0.000898
-    },
-    {
-      "feature": "Curricular_units_2nd_sem_evaluations",
-      "importance_mean": 0.00364,
-      "importance_std": 0.001407
-    },
-    {
-      "feature": "Age_at_enrollment",
-      "importance_mean": 0.003058,
-      "importance_std": 0.001179
-    },
-    {
-      "feature": "Curricular_units_2nd_sem_grade",
-      "importance_mean": 0.002921,
-      "importance_std": 0.000923
-    },
-    {
-      "feature": "Scholarship_holder",
-      "importance_mean": 0.002733,
-      "importance_std": 0.000989
-    },
-    {
-      "feature": "Avg_grade_sem1_2",
-      "importance_mean": 0.002151,
-      "importance_std": 0.000663
-    },
-    {
-      "feature": "Mothers_occupation",
-      "importance_mean": 0.002095,
-      "importance_std": 0.001841
-    },
-    {
-      "feature": "Curricular_units_1st_sem_evaluations",
-      "importance_mean": 0.002075,
-      "importance_std": 0.00115
-    },
-    {
-      "feature": "GDP",
-      "importance_mean": 0.001713,
-      "importance_std": 0.00041
+      "importance_mean": 0.002677,
+      "importance_std": 0.002157
     },
     {
       "feature": "Curricular_units_1st_sem_enrolled",
-      "importance_mean": 0.001372,
-      "importance_std": 8.4e-05
+      "importance_mean": 0.002567,
+      "importance_std": 0.000625
+    },
+    {
+      "feature": "Curricular_units_2nd_sem_enrolled",
+      "importance_mean": 0.001718,
+      "importance_std": 0.000227
+    },
+    {
+      "feature": "Age_at_enrollment",
+      "importance_mean": 0.00123,
+      "importance_std": 0.00043
+    },
+    {
+      "feature": "Scholarship_holder",
+      "importance_mean": 0.001158,
+      "importance_std": 0.000575
+    },
+    {
+      "feature": "Total_enrolled",
+      "importance_mean": 0.001157,
+      "importance_std": 0.000425
+    },
+    {
+      "feature": "Curricular_units_1st_sem_credited",
+      "importance_mean": 0.000997,
+      "importance_std": 0.00071
+    },
+    {
+      "feature": "Curricular_units_2nd_sem_approved",
+      "importance_mean": 0.000875,
+      "importance_std": 0.002286
     },
     {
       "feature": "Gender",
-      "importance_mean": 0.001251,
-      "importance_std": 0.000368
+      "importance_mean": 0.000768,
+      "importance_std": 0.000535
     },
     {
-      "feature": "Previous_qualification",
-      "importance_mean": 0.001237,
-      "importance_std": 0.000558
+      "feature": "Mothers_occupation",
+      "importance_mean": 0.000668,
+      "importance_std": 0.000193
+    },
+    {
+      "feature": "Application_order",
+      "importance_mean": 0.000531,
+      "importance_std": 5.5e-05
+    },
+    {
+      "feature": "Application_mode",
+      "importance_mean": 0.000445,
+      "importance_std": 0.000297
+    },
+    {
+      "feature": "Previous_qualification_grade",
+      "importance_mean": 0.00033,
+      "importance_std": 0.00025
+    },
+    {
+      "feature": "Fathers_occupation",
+      "importance_mean": 0.000218,
+      "importance_std": 9.9e-05
+    },
+    {
+      "feature": "Admission_grade",
+      "importance_mean": 0.000174,
+      "importance_std": 8.3e-05
+    },
+    {
+      "feature": "Curricular_units_2nd_sem_credited",
+      "importance_mean": 0.000161,
+      "importance_std": 0.000217
     }
   ],
   "dataset_summary": {
-    "total_students": 4424,
+    "total_raw_students": 4424,
+    "modeling_students": 3630,
+    "enrolled_separated": 794,
     "dropout_count": 1421,
-    "enrolled_count": 794,
     "graduate_count": 2209,
-    "dropout_rate_pct": 32.12,
-    "train_size": 3539,
-    "test_size": 885
+    "dropout_rate_modeling_pct": 39.15,
+    "train_size": 2904,
+    "test_size": 726
+  },
+  "enrolled_prediction_summary": {
+    "total_enrolled": 794,
+    "predicted_dropout": 410,
+    "predicted_graduate": 384,
+    "predicted_dropout_pct": 51.64,
+    "high_risk_count": 350,
+    "medium_risk_count": 189,
+    "low_risk_count": 255
   }
 }

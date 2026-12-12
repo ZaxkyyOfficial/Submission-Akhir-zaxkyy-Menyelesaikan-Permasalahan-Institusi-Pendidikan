@@ -388,18 +388,18 @@ with st.sidebar:
     st.button("Profil Berisiko Rendah (Graduate)", on_click=apply_preset, args=("low",))
 
     st.markdown("---")
-    st.markdown("**Ringkasan Model Aktif**")
+    st.markdown("**Ringkasan Model Aktif (Binary)**")
     st.write(f"Algoritma: **{metadata['model_name']}**")
     st.write(f"Test Accuracy: **{metrics['Test_Accuracy']*100:.2f}%**")
-    st.write(f"Test Macro F1: **{metrics['Test_Macro_F1']:.4f}**")
-    st.write(f"Dropout ROC-AUC: **{metrics['Test_Dropout_ROC_AUC']:.4f}**")
+    st.write(f"F1-Score (Dropout): **{metrics['Test_F1']:.4f}**")
+    st.write(f"Test ROC-AUC: **{metrics['Test_ROC_AUC']:.4f}**")
     st.caption("Identitas: Mohamad Zaky Bahtiar Arifianto (zaxkyy)")
 
 st.markdown(
     """
     <div class="hero-banner">
         <h1>Sistem Peringatan Dini Risiko Putus Studi (Dropout) — Jaya Jaya Institut</h1>
-        <p>Deteksi dini status akademik mahasiswa (Dropout, Enrolled, Graduate) berbasis performa Semester 1–2, kondisi finansial, dan profil demografis.</p>
+        <p>Klasifikasi biner potensi Dropout vs Graduate untuk mendeteksi mahasiswa aktif (Enrolled) yang memerlukan bimbingan khusus sedini mungkin.</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -557,9 +557,10 @@ with tab1:
 
     X_single = add_engineered_features(pd.DataFrame([input_row]))
     probs = model.predict_proba(X_single)[0]
+    graduate_prob = float(probs[0])
+    dropout_prob = float(probs[1])
     pred_idx = int(np.argmax(probs))
-    pred_status = classes[pred_idx]
-    dropout_prob = float(probs[0])
+    pred_status = "Berpotensi Dropout" if pred_idx == 1 else "Berpotensi Graduate"
     risk_tier, risk_css = classify_risk_tier(dropout_prob, thresholds)
 
     st.markdown("---")
@@ -568,7 +569,7 @@ with tab1:
     k1, k2, k3, k4 = st.columns(4)
     k1.markdown(
         f'<div class="kpi-card"><div class="kpi-label">Prediksi Status Akhir</div>'
-        f'<div class="kpi-value">{pred_status}</div></div>',
+        f'<div class="kpi-value" style="font-size:1.3rem;">{pred_status}</div></div>',
         unsafe_allow_html=True,
     )
     k2.markdown(
@@ -578,7 +579,7 @@ with tab1:
     )
     k3.markdown(
         f'<div class="kpi-card"><div class="kpi-label">Probabilitas Graduate</div>'
-        f'<div class="kpi-value">{probs[2]*100:.1f}%</div></div>',
+        f'<div class="kpi-value">{graduate_prob*100:.1f}%</div></div>',
         unsafe_allow_html=True,
     )
     k4.markdown(
@@ -616,17 +617,17 @@ with tab1:
 
     with ch2:
         prob_df = pd.DataFrame({
-            "Status": classes,
-            "Probabilitas (%)": [round(float(p) * 100, 2) for p in probs],
+            "Status": ["Berpotensi Dropout", "Berpotensi Graduate"],
+            "Probabilitas (%)": [round(dropout_prob * 100, 2), round(graduate_prob * 100, 2)],
         })
         fig_prob = px.bar(
             prob_df,
             x="Status",
             y="Probabilitas (%)",
             color="Status",
-            color_discrete_map={"Dropout": "#DC2626", "Enrolled": "#D97706", "Graduate": "#059669"},
+            color_discrete_map={"Berpotensi Dropout": "#DC2626", "Berpotensi Graduate": "#059669"},
             text="Probabilitas (%)",
-            title="Distribusi Probabilitas 3 Status",
+            title="Perbandingan Probabilitas Dropout vs Graduate",
         )
         fig_prob.update_traces(texttemplate="%{text:.1f}%", textposition="outside")
         fig_prob.update_layout(
@@ -654,7 +655,8 @@ with tab1:
 with tab2:
     st.subheader("Prediksi Massal Mahasiswa via File CSV")
     st.write(
-        "Unggah file CSV data mahasiswa (mendukung pemisah `;` atau `,`). "
+        "Unggah file CSV data mahasiswa (termasuk mahasiswa aktif / berstatus Enrolled, mendukung pemisah `;` atau `,`) "
+        "untuk memprediksi potensi Dropout vs Graduate beserta skor risikonya. "
         "Kolom opsional yang tidak tersedia akan diisi otomatis menggunakan nilai median/modus dataset latih."
     )
 
@@ -735,18 +737,19 @@ with tab2:
                     res_df = batch_raw.copy()
                     if "Course" in res_df.columns and pd.api.types.is_numeric_dtype(res_df["Course"]):
                         res_df["Program_Studi"] = res_df["Course"].map(COURSE_CODE_TO_NAME).fillna(res_df["Course"].astype(str))
-                    res_df["Prediksi_Status"] = [classes[i] for i in batch_preds]
-                    res_df["Prob_Dropout_%"] = np.round(batch_probs[:, 0] * 100, 2)
-                    res_df["Prob_Enrolled_%"] = np.round(batch_probs[:, 1] * 100, 2)
-                    res_df["Prob_Graduate_%"] = np.round(batch_probs[:, 2] * 100, 2)
+                    res_df["Prediksi_Status"] = [
+                        "Berpotensi Dropout" if int(i) == 1 else "Berpotensi Graduate" for i in batch_preds
+                    ]
+                    res_df["Prob_Dropout_%"] = np.round(batch_probs[:, 1] * 100, 2)
+                    res_df["Prob_Graduate_%"] = np.round(batch_probs[:, 0] * 100, 2)
                     res_df["Kategori_Risiko"] = [
-                        classify_risk_tier(float(p), thresholds)[0] for p in batch_probs[:, 0]
+                        classify_risk_tier(float(p), thresholds)[0] for p in batch_probs[:, 1]
                     ]
                     res_df = res_df.sort_values("Prob_Dropout_%", ascending=False).reset_index(drop=True)
 
                     b1, b2, b3, b4 = st.columns(4)
                     b1.metric("Total Mahasiswa Diproses", f"{len(res_df):,}")
-                    b2.metric("Prediksi Dropout", f"{int((res_df['Prediksi_Status'] == 'Dropout').sum()):,}")
+                    b2.metric("Berpotensi Dropout", f"{int((res_df['Prediksi_Status'] == 'Berpotensi Dropout').sum()):,}")
                     b3.metric("Risiko Tinggi (>=60%)", f"{int((res_df['Kategori_Risiko'] == 'Tinggi').sum()):,}")
                     b4.metric("Risiko Sedang (30-59%)", f"{int((res_df['Kategori_Risiko'] == 'Sedang').sum()):,}")
 
@@ -779,7 +782,7 @@ with tab2:
                     priority_cols = [
                         c for c in [
                             "Program_Studi", "Prediksi_Status", "Kategori_Risiko",
-                            "Prob_Dropout_%", "Prob_Enrolled_%", "Prob_Graduate_%",
+                            "Prob_Dropout_%", "Prob_Graduate_%",
                             "Tuition_fees_up_to_date", "Debtor", "Scholarship_holder",
                             "Age_at_enrollment", "Curricular_units_1st_sem_approved",
                             "Curricular_units_2nd_sem_approved",
@@ -801,20 +804,30 @@ with tab2:
 # TAB 3: RINGKASAN MODEL & FAKTOR PENTING
 # ==============================================================================
 with tab3:
-    st.subheader(f"Performa Model Terpilih: {metadata['model_name']}")
+    st.subheader(f"Performa Model Terpilih (Binary Classification): {metadata['model_name']}")
     ds_sum = metadata["dataset_summary"]
+    enr_sum = metadata.get("enrolled_prediction_summary", {})
 
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Test Accuracy", f"{metrics['Test_Accuracy']*100:.2f}%")
-    m2.metric("Test Macro F1", f"{metrics['Test_Macro_F1']:.4f}")
-    m3.metric("Test Macro ROC-AUC", f"{metrics['Test_Macro_ROC_AUC']:.4f}")
-    m4.metric("Dropout Recall", f"{metrics['Test_Dropout_Recall']*100:.2f}%")
-    m5.metric("Dropout OvR ROC-AUC", f"{metrics['Test_Dropout_ROC_AUC']:.4f}")
+    m2.metric("Precision (Dropout)", f"{metrics['Test_Precision']*100:.2f}%")
+    m3.metric("Recall (Dropout)", f"{metrics['Test_Recall']*100:.2f}%")
+    m4.metric("F1-Score (Dropout)", f"{metrics['Test_F1']:.4f}")
+    m5.metric("Test ROC-AUC", f"{metrics['Test_ROC_AUC']:.4f}")
 
     st.caption(
         f"Dilatih pada {ds_sum['train_size']:,} data latih dan dievaluasi pada {ds_sum['test_size']:,} data uji "
-        f"(total dataset {ds_sum['total_students']:,} mahasiswa; baseline Dropout Rate = {ds_sum['dropout_rate_pct']}%)."
+        f"dari {ds_sum['modeling_students']:,} siswa berlabel akhir (Dropout vs Graduate). "
+        f"Sebanyak {ds_sum['enrolled_separated']:,} siswa aktif (Enrolled) dipisahkan dari training untuk simulasi prediksi masa mendatang."
     )
+
+    if enr_sum:
+        st.info(
+            f"Simulasi Prediksi Siswa Aktif (Enrolled = {enr_sum['total_enrolled']:,} siswa): "
+            f"**{enr_sum['predicted_dropout']:,} siswa ({enr_sum['predicted_dropout_pct']}%)** terdeteksi Berpotensi Dropout "
+            f"(dengan **{enr_sum['high_risk_count']:,} siswa Risiko Tinggi >=60%**, "
+            f"**{enr_sum['medium_risk_count']:,} Risiko Sedang**, dan **{enr_sum['low_risk_count']:,} Risiko Rendah**)."
+        )
 
     col_fi, col_cm = st.columns([1.35, 1])
     with col_fi:
@@ -825,7 +838,7 @@ with tab3:
             y="feature",
             orientation="h",
             title="Top 15 Faktor Paling Berpengaruh (Permutation Importance)",
-            labels={"importance_mean": "Penurunan Macro OvR ROC-AUC", "feature": "Fitur"},
+            labels={"importance_mean": "Penurunan Binary ROC-AUC", "feature": "Fitur"},
             color="importance_mean",
             color_continuous_scale=["#64748B", "#1D4ED8", "#0F2942"],
         )
@@ -834,18 +847,19 @@ with tab3:
 
     with col_cm:
         cm_arr = np.array(metadata["confusion_matrix"])
+        cm_labels = ["Graduate (0)", "Dropout (1)"]
         fig_cm = px.imshow(
             cm_arr,
-            x=classes,
-            y=classes,
+            x=cm_labels,
+            y=cm_labels,
             text_auto=True,
             color_continuous_scale="Blues",
-            title="Confusion Matrix (Test Set)",
+            title="Confusion Matrix Biner (Test Set)",
             labels={"x": "Prediksi Model", "y": "Status Aktual"},
         )
         fig_cm.update_layout(height=470, coloraxis_showscale=False)
         st.plotly_chart(fig_cm, use_container_width=True)
 
-    st.markdown("**Perbandingan Seluruh Kandidat Algoritma (5-Fold Stratified CV & Test Set)**")
+    st.markdown("**Perbandingan Seluruh Kandidat Algoritma Biner (5-Fold Stratified CV & Test Set)**")
     comp_tbl = pd.DataFrame(metadata["model_comparison"])
     st.dataframe(comp_tbl, use_container_width=True)

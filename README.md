@@ -8,20 +8,20 @@
 
 ## Business Understanding
 
-**Jaya Jaya Institut** adalah institusi pendidikan tinggi yang berdiri sejak tahun 2000 dan menyelenggarakan beragam program studi sarjana di bidang keperawatan, manajemen, teknik informatika, layanan sosial, komunikasi, desain, hingga agrikultur. Meskipun memiliki reputasi pengajaran yang kuat, institusi ini menghadapi tantangan strategis berupa **tingginya angka mahasiswa putus studi (*Dropout*)**.
+**Jaya Jaya Institut** merupakan salah satu institusi pendidikan tinggi yang telah berdiri sejak tahun 2000 dan telah menghasilkan banyak lulusan dengan reputasi yang sangat baik. Meskipun demikian, pihak manajemen masih menghadapi tantangan serius berupa tingginya jumlah mahasiswa yang tidak menyelesaikan pendidikannya (*dropout*).
 
-Tingginya tingkat *dropout* berdampak langsung pada hilangnya potensi pendapatan biaya pendidikan (*tuition fee*) jangka panjang, menurunnya rasio kelulusan tepat waktu yang memengaruhi akreditasi institusi, serta terhambatnya pencapaian misi akademik kampus.
+Tingginya angka mahasiswa putus studi berdampak langsung pada keberlanjutan operasional institusi, capaian rasio kelulusan tepat waktu, serta hilangnya potensi pengembangan talenta akademik. Oleh karena itu, Jaya Jaya Institut ingin mendeteksi sedini mungkin mahasiswa yang berpotensi *dropout* agar pihak kampus dapat segera memberikan pendampingan dan bimbingan khusus.
 
 ### Permasalahan Bisnis
-1. **Tingginya Proporsi Mahasiswa Putus Studi:** Dari **4.424 mahasiswa** historis yang tercatat, sebanyak **1.421 mahasiswa (`32,12%`)** berakhir *Dropout*, **794 mahasiswa (`17,95%`)** masih berstatus *Enrolled*, dan **2.209 mahasiswa (`49,93%`)** berhasil *Graduate*. Hampir 1 dari 3 mahasiswa tidak menyelesaikan studi hingga lulus.
-2. **Keterbatasan Pemetaan Faktor Pendorong Risiko:** Manajemen akademik membutuhkan bukti kuantitatif yang terukur mengenai faktor pendorong utama *dropout*—baik dari aspek performa akademik semester awal (jumlah mata kuliah lulus dan nilai semester 1–2), kondisi finansial (ketepatan pembayaran SPP, status penunggak, kepemilikan beasiswa), jalur masuk, jadwal kuliah, program studi, maupun usia saat masuk.
-3. **Ketiadaan Sistem Peringatan Dini (*Early Warning System*):** Bagian kemahasiswaan dan dosen wali belum memiliki sistem prediksi interaktif untuk mendeteksi mahasiswa berisiko tinggi sejak dini sehingga tindakan pendampingan akademik maupun bantuan finansial sering terlambat diberikan.
+1. **Tingginya Jumlah Mahasiswa Putus Studi (*Dropout*):** Institusi menghadapi permasalahan tingginya mahasiswa yang berhenti di tengah masa perkuliahan sebelum menyelesaikan studi, sehingga diperlukan pemantauan terstruktur untuk menekan laju *dropout*.
+2. **Belum Terpetakannya Faktor Pendorong Risiko Secara Kuantitatif:** Manajemen akademik memerlukan pemahaman berbasis data mengenai faktor-faktor yang paling berpengaruh terhadap *dropout* mahasiswa, baik dari sisi performa akademik semester awal, kondisi finansial, program studi, maupun latar belakang demografis.
+3. **Ketiadaan Sistem Deteksi Dini (*Early Warning System*):** Bagian kemahasiswaan dan dosen wali belum memiliki sistem prediksi interaktif untuk mengidentifikasi mahasiswa aktif yang berisiko *dropout* sedini mungkin guna memberikan intervensi dan bimbingan khusus secara tepat waktu.
 
 ### Cakupan Proyek
 1. **Exploratory Data Analysis (`notebook.ipynb`):** Audit kualitas data, EDA *univariate* & *multivariate*, pengujian hipotesis statistik (*Chi-Square* & *Kruskal-Wallis*), serta analisis efek risiko gabungan (*compounding risk*).
-2. **Pemodelan & Explainability (`notebook.ipynb`):** *Feature engineering* berbasis domain pendidikan (rasio kelulusan semester 1–2, tren nilai, flag risiko finansial), pembandingan 6 skema model (*Logistic Regression Balanced*, *Random Forest Balanced*, *Extra Trees Balanced*, *XGBoost Standard*, *XGBoost Balanced Weight*, dan *Soft Voting Ensemble*) menggunakan *5-Fold Stratified Cross-Validation*, evaluasi lengkap (*Classification Report*, *Confusion Matrix*, *Multi-Class OvR ROC Curve*), serta *Permutation Importance*.
+2. **Pemodelan Klasifikasi Biner (`notebook.ipynb`):** Memisahkan data mahasiswa berstatus aktif (`Enrolled`) sebagai target prediksi masa mendatang, lalu melatih model klasifikasi biner (`1 = Dropout`, `0 = Graduate`) pada data mahasiswa yang sudah memiliki status akhir. Membandingkan 6 skema model (*Logistic Regression Balanced*, *Random Forest Balanced*, *Extra Trees Balanced*, *XGBoost Standard*, *XGBoost Balanced Weight*, dan *Soft Voting Ensemble*) menggunakan *5-Fold Stratified Cross-Validation*, evaluasi lengkap (*Accuracy*, *Precision*, *Recall*, *F1-Score*, *ROC-AUC*, *Confusion Matrix*), *Permutation Importance*, serta simulasi prediksi risiko pada data `Enrolled`.
 3. **Business Dashboard (`metabase.db.mv.db` & `zaxkyy-dashboard.png`):** Pembersihan dataset khusus dashboard (`prepare_dashboard_data.py` -> `data/student_performance_dashboard.csv`), penyimpanan ke database MySQL `jaya_jaya_institut`, serta pembangunan dashboard interaktif di Metabase (`v0.65.8.3`).
-4. **Prototype Sistem Peringatan Dini (`app.py`):** Aplikasi web interaktif berbasis Streamlit dengan 3 tab (*Prediksi Individu*, *Prediksi Batch CSV*, dan *Ringkasan Model & Faktor Penting*) yang siap di-deploy ke **Streamlit Community Cloud**.
+4. **Prototype Sistem Peringatan Dini (`app.py`):** Aplikasi web interaktif berbasis Streamlit untuk prediksi biner (`Berpotensi Dropout` vs `Berpotensi Graduate`) dengan 3 tab (*Prediksi Individu*, *Prediksi Batch CSV*, dan *Ringkasan Model & Faktor Penting*) yang telah di-deploy ke **Streamlit Community Cloud**.
 
 ---
 
@@ -145,7 +145,7 @@ Dashboard dilengkapi **4 filter dinamis** di bagian atas (**`Course`**, **`Gende
 
 ## Menjalankan Sistem Machine Learning
 
-Prototype aplikasi *Early Warning System* dibangun menggunakan **Streamlit** pada `app.py` dan memuat pipeline model terbaik dari `model/model.joblib` beserta metadata evaluasi di `model/model_metadata.json`.
+Prototype aplikasi *Early Warning System* dibangun menggunakan **Streamlit** pada `app.py` dan memuat pipeline model klasifikasi biner terbaik (`1 = Dropout`, `0 = Graduate`) dari `model/model.joblib` beserta metadata evaluasi di `model/model_metadata.json`.
 
 ### Link Deployment Streamlit Community Cloud
 - **Aplikasi Live:** https://submission-akhir-zaxkyy-menyelesaikan-permasalahan-institusi-p.streamlit.app/
@@ -158,34 +158,34 @@ streamlit run app.py
 Aplikasi dapat diakses melalui browser di `http://localhost:8501`.
 
 ### Fitur Utama Aplikasi (`app.py`)
-1. **Tab 1 — Prediksi Individu (Early Warning):** Form input interaktif berbasis label teks deskriptif (dilengkapi tombol preset *"Profil Berisiko Tinggi Dropout"*, *"Profil Risiko Sedang"*, dan *"Profil Berisiko Rendah (Graduate)"* di sidebar), menampilkan prediksi status akhir, *Plotly Gauge Chart* probabilitas *Dropout*, distribusi probabilitas 3 kelas, kategori risiko (`Rendah` `<30%`, `Sedang` `30–59,9%`, `Tinggi` `>=60%`), serta rekomendasi tindakan bimbingan yang dipersonalisasi sesuai profil risiko input.
-2. **Tab 2 — Prediksi Batch (Upload CSV):** Mendukung unggahan file CSV (pemisah `,` maupun `;`), dilengkapi template CSV contoh yang dapat diunduh, validasi kolom, pengisian otomatis fitur opsional via median/modus dataset latih, ringkasan KPI massal, grafik distribusi risiko, tabel hasil yang dapat difilter, serta tombol ekspor hasil ke CSV.
-3. **Tab 3 — Ringkasan Model & Faktor Penting:** Menampilkan metrik performa model aktif, tabel perbandingan 6 algoritma, *Confusion Matrix*, dan grafik **Top 15 Permutation Importance**.
+1. **Tab 1 — Prediksi Individu (Early Warning):** Form input interaktif berbasis label teks deskriptif (dilengkapi tombol preset *"Profil Berisiko Tinggi Dropout"*, *"Profil Risiko Sedang"*, dan *"Profil Berisiko Rendah (Graduate)"* di sidebar), menampilkan prediksi biner (`Berpotensi Dropout` vs `Berpotensi Graduate`), *Plotly Gauge Chart* probabilitas *Dropout*, perbandingan probabilitas *Dropout* vs *Graduate*, kategori risiko (`Rendah` `<30%`, `Sedang` `30–59,9%`, `Tinggi` `>=60%`), serta rekomendasi tindakan bimbingan khusus sesuai profil risiko input.
+2. **Tab 2 — Prediksi Batch (Upload CSV):** Mendukung unggahan file CSV data mahasiswa (termasuk mahasiswa aktif / berstatus `Enrolled`, pemisah `,` maupun `;`), dilengkapi template CSV contoh yang dapat diunduh, validasi kolom, pengisian otomatis fitur opsional via median/modus dataset latih, ringkasan KPI massal, grafik distribusi risiko, tabel hasil yang dapat difilter, serta tombol ekspor hasil ke CSV.
+3. **Tab 3 — Ringkasan Model & Faktor Penting:** Menampilkan metrik performa klasifikasi biner (`Accuracy`, `Precision`, `Recall`, `F1-Score`, `ROC-AUC`), ringkasan simulasi prediksi pada 794 siswa aktif `Enrolled`, tabel perbandingan 6 algoritma, *Confusion Matrix* 2×2, dan grafik **Top 15 Permutation Importance**.
 
-### Perbandingan Evaluasi 6 Model (`notebook.ipynb`)
-*5-Fold Stratified Cross-Validation* (`N_train = 3.539`) & *Holdout Test Set* (`N_test = 885`):
+### Perbandingan Evaluasi 6 Model Biner (`notebook.ipynb`)
+*5-Fold Stratified Cross-Validation* (`N_train = 2.904`) & *Holdout Test Set* (`N_test = 726`) dari `3.630` mahasiswa berlabel akhir (`Dropout = 1`, `Graduate = 0`), dengan `794` mahasiswa `Enrolled` dipisahkan untuk simulasi prediksi masa mendatang:
 
-| Model | CV Accuracy | CV Macro F1 | CV Macro ROC-AUC | Test Accuracy | Test Macro F1 | Test Dropout Recall | Test Dropout F1 | Test Macro ROC-AUC | Test Dropout ROC-AUC |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Soft Voting Ensemble** *(Terpilih)* | **0.7827** | 0.7277 | **0.8976** | 0.7672 | 0.7121 | 0.7148 | 0.7632 | **0.8947** | **0.9174** |
-| XGBoost (Balanced Weight) | 0.7700 | **0.7331** | 0.8975 | 0.7458 | 0.7129 | 0.6937 | 0.7621 | 0.8887 | 0.9129 |
-| XGBoost (Standard) | 0.7838 | 0.7129 | 0.8969 | **0.7774** | 0.7108 | **0.7465** | **0.7737** | 0.8930 | 0.9170 |
-| Extra Trees (Balanced) | 0.7635 | 0.7207 | 0.8927 | 0.7650 | **0.7245** | 0.7077 | 0.7672 | 0.8874 | 0.9108 |
-| Random Forest (Balanced) | 0.7663 | 0.7106 | 0.8873 | 0.7616 | 0.7114 | 0.7289 | 0.7709 | 0.8896 | 0.9129 |
-| Logistic Regression (Balanced) | 0.7525 | 0.7125 | 0.8861 | 0.7299 | 0.6907 | 0.6901 | 0.7438 | 0.8816 | 0.9125 |
+| Model | CV Accuracy | CV Precision | CV Recall | CV F1 | CV ROC-AUC | Test Accuracy | Test Precision | Test Recall | Test F1 | Test ROC-AUC |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Soft Voting Ensemble** *(Terpilih)* | **0.9074** | 0.9111 | 0.8461 | **0.8773** | **0.9541** | **0.9325** | 0.9094 | 0.9190 | **0.9142** | 0.9745 |
+| Extra Trees (Balanced) | 0.9025 | 0.9001 | 0.8452 | 0.8717 | 0.9531 | 0.9270 | 0.8969 | 0.9190 | 0.9078 | 0.9743 |
+| XGBoost (Standard) | 0.9053 | **0.9161** | 0.8347 | 0.8734 | 0.9526 | **0.9325** | **0.9123** | 0.9155 | 0.9139 | 0.9719 |
+| XGBoost (Balanced Weight) | 0.9039 | 0.8952 | 0.8549 | 0.8745 | 0.9506 | 0.9242 | 0.8829 | 0.9296 | 0.9057 | 0.9730 |
+| Random Forest (Balanced) | 0.9019 | 0.8967 | 0.8470 | 0.8711 | 0.9494 | 0.9229 | 0.8878 | 0.9190 | 0.9031 | 0.9714 |
+| Logistic Regression (Balanced) | 0.9019 | 0.8832 | **0.8637** | 0.8732 | 0.9475 | 0.9215 | 0.8697 | **0.9401** | 0.9036 | **0.9754** |
 
 ---
 
 ## Conclusion
 
-Berdasarkan hasil Exploratory Data Analysis (EDA), uji signifikansi statistik, dan pemodelan Machine Learning pada **4.424 mahasiswa** Jaya Jaya Institut, disimpulkan bahwa:
+Berdasarkan hasil Exploratory Data Analysis (EDA), uji signifikansi statistik, dan pemodelan klasifikasi biner pada data historis Jaya Jaya Institut (**4.424 mahasiswa** total: **3.630** berlabel akhir `Dropout` vs `Graduate` untuk pemodelan, serta **794** siswa aktif `Enrolled` dipisahkan untuk simulasi prediksi), disimpulkan bahwa:
 
-1. **Tingkat Dropout Kritis (`32,12%`):** Sebanyak **1.421 dari 4.424 mahasiswa** mengalami *Dropout*, **794 (`17,95%`)** berstatus *Enrolled*, dan hanya **2.209 (`49,93%`)** yang lulus (*Graduate*).
-2. **Performa Akademik Semester 1 & 2 adalah Penentu Utama (`Overall_approval_rate` & `Approval_rate_2nd_sem`):** Mahasiswa *Dropout* rata-rata hanya lulus **2,55 MK** di Semester 1 (`Grade = 7,26`) dan turun menjadi **1,94 MK** di Semester 2 (`Grade = 5,90`, median `0,00`), jauh tertinggal dari *Graduate* (`6,23 MK` & `6,18 MK`, nilai `12,64` & `12,70`; $p < 10^{-300}$). Pada *Permutation Importance*, **`Overall_approval_rate` (`0,0234`)**, **`Tuition_fees_up_to_date` (`0,0145`)**, **`Approval_rate_2nd_sem` (`0,0121`)**, **`Course` (`0,0100`)**, dan **`Total_approved` (`0,0072`)** menempati peringkat 5 besar pendorong prediksi model.
+1. **Tingkat Dropout Tinggi:** Dari keseluruhan dataset historis, **1.421 mahasiswa (`32,12%`)** mengalami *Dropout*, **794 (`17,95%`)** berstatus aktif *Enrolled*, dan **2.209 (`49,93%`)** berhasil lulus (*Graduate*). Pada kelompok berlabel akhir saja (`3.630` siswa), rasio *Dropout* mencapai **`39,15%`**.
+2. **Performa Akademik Semester 1 & 2 adalah Penentu Utama (`Overall_approval_rate` & `Approval_rate_2nd_sem`):** Mahasiswa *Dropout* rata-rata hanya lulus **2,55 MK** di Semester 1 (`Grade = 7,26`) dan turun menjadi **1,94 MK** di Semester 2 (`Grade = 5,90`, median `0,00`), jauh tertinggal dari *Graduate* (`6,23 MK` & `6,18 MK`, nilai `12,64` & `12,70`; $p < 10^{-300}$). Pada *Permutation Importance* model biner, **`Overall_approval_rate` (`0,0129`)**, **`Tuition_fees_up_to_date` (`0,0055`)**, **`Approval_rate_2nd_sem` (`0,0033`)**, **`Course` (`0,0029`)**, dan **`Financial_risk_flag` (`0,0027`)** menempati peringkat 5 besar pendorong prediksi.
 3. **Masalah Pembayaran SPP & Tunggakan Memicu Risiko Ekstrem:** Mahasiswa dengan pembayaran SPP tidak lancar (`Tuition_fees_up_to_date = No`) memiliki *Dropout Rate* **86,55%** (vs **24,74%** jika lancar; $\chi^2 = 823,55, p = 1,47 \times 10^{-179}$). Status penunggak (`Debtor = Yes`) mencatat **62,03% *Dropout*** (vs **28,28%**). Sebaliknya, penerima beasiswa (`Scholarship_holder = Yes`) hanya memiliki *Dropout Rate* **12,19%** (vs **38,71%** non-beasiswa).
 4. **Efek Risiko Gabungan (*Compounding Risk*) Akademik & Finansial:** Mahasiswa dengan SPP lancar dan kelulusan Semester 1 `>=50%` hanya memiliki *Dropout Rate* **12,73%**, namun melonjak menjadi **67,70%** bila gagal `>50%` MK Semester 1, dan mencapai puncak **93,48% *Dropout*** apabila mengalami tunggakan SPP sekaligus kelulusan Semester 1 `<50%`.
 5. **Kesenjangan Prodi, Usia Dewasa, & Kelas Malam:** Rasio *Dropout* tertinggi berada pada prodi *Biofuel Production Technologies* (**66,67%**), *Equinculture* (**55,32%**), *Informatics Engineering* (**54,12%**, dengan kelulusan hanya **8,24%**), dan *Management (Evening)* (**50,75%**; volume *dropout* terbanyak yaitu **136 mahasiswa**). Mahasiswa usia `26–35` (**57,58%**) dan `>35` (**53,06%**), kelas malam (**42,86%**), serta laki-laki (**45,05%**) mencatat risiko signifikan lebih tinggi.
-6. **Kinerja Sistem Early Warning (`Soft Voting Ensemble`):** Model terpilih meraih **CV Macro ROC-AUC `0,8976`**, **Test Macro ROC-AUC `0,8947`**, **Test Accuracy `76,72%`**, **Test Macro F1 `0,7121`**, serta **Dropout OvR ROC-AUC `0,9174`** (`Recall = 71,48%`, `Precision = 81,85%`, `F1 = 76,32%`), membuktikan keandalannya dalam memeringkat risiko putus studi secara dini.
+6. **Kinerja Tinggi Model Biner & Deteksi Siswa Aktif (`Enrolled`):** Dengan memfokuskan pemodelan pada label pasti (`Dropout = 1` vs `Graduate = 0`), **`Soft Voting Ensemble`** meraih **CV Accuracy `90,74%`**, **CV ROC-AUC `0,9541`**, **Test Accuracy `93,25%`**, **Precision `90,94%`**, **Recall `91,90%`**, **F1-Score `0,9142`**, dan **Test ROC-AUC `0,9745`** (`TN=416`, `FP=26`, `FN=23`, `TP=261`). Ketika diterapkan pada **794 siswa aktif `Enrolled`**, model mendeteksi **410 siswa (`51,64%`) berpotensi *Dropout***, dengan **350 siswa berada pada kategori Risiko Tinggi (`>= 60%`)** dan **189 siswa pada Risiko Sedang (`30–59,9%`)**.
 
 ---
 
