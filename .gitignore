@@ -1,0 +1,8 @@
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+*.zip
+zaxkyy-video.mp4
+metabase.db.mv.db
